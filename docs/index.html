@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f8">
+  <meta name="description" content="观看云端代码修复 Agent 实际修复 LeetCode Hot 100 滑动窗口错误的录屏，包括改动、回归测试与补丁下载。">
+  <title>代码修复 Agent · 从失败用例到补丁</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.65 Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #172f36; background: #f6f8f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1080px; margin: 0 auto; padding: clamp(24px, 4.8vw, 64px) clamp(15px, 3.5vw, 48px) 48px; }
+    h1 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 40px); line-height: 1.28; letter-spacing: -.04em; }
+    p { margin: 0; }
+    .lead { color: #465e62; margin-bottom: 20px; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #122a33; border: 1px solid #b9caca; border-radius: 10px; }
+    footer { margin-top: 20px; border-top: 1px solid #d3dede; padding-top: 14px; }
+    footer a { display: inline-block; margin: 8px 20px 0 0; color: #126d64; text-underline-offset: 3px; }
+    code { font: .94em ui-monospace, Consolas, monospace; }
+    a:focus-visible, video:focus-visible { outline: 3px solid #16877e; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>代码修复 Agent · 从失败用例到补丁</h1>
+    <p class="lead">LeetCode Hot 100 第 3 题「无重复字符的最长子串」 · 真实工作台录屏，含中文字幕</p>
+    <video controls playsinline preload="metadata" poster="preview.jpg" aria-label="代码修复 Agent 修复滑动窗口算法的真实操作录像">
+      <source src="hot100-repair.mp4" type="video/mp4">
+      <a href="hot100-repair.mp4">打开 MP4 视频</a>
+    </video>
+    <footer>
+      <p>原题解把 <code>abba</code> 错算成 3。补丁让滑动窗口的左边界只向前移动，6 个回归测试全部通过。下载的补丁另用 1,093 个短字符串与暴力解逐一核对，结果全部一致。</p>
+      <a href="hot100-repair.mp4" download>下载 MP4</a>
+      <a href="https://github.com/yeruoxiangchen/cloud_code_repair">GitHub 仓库</a>
+      <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/description/">LeetCode 原题</a>
+    </footer>
+  </main>
+</body>
+</html>
