@@ -3,75 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f8f8">
-  <meta name="description" content="云端代码修复 Agent 的项目主页，演示提交 Python 修复、独立回归与多版补丁评审。">
-  <title>云端代码修复 Agent</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font: 16px/1.7 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: #172f36;
-      background: #f6f8f8;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    main { max-width: 1040px; margin: auto; padding: clamp(24px, 4.8vw, 64px) clamp(16px, 3.5vw, 48px); }
-    header { border-bottom: 1px solid #cfdcda; padding-bottom: 28px; }
-    h1 { margin: 0 0 8px; font-size: clamp(27px, 5vw, 42px); line-height: 1.3; }
-    h2 { margin-top: 0; font-size: 1.48rem; }
-    header p { color: #465e62; max-width: 65ch; }
-    nav { display: flex; flex-wrap: wrap; gap: 12px 22px; }
-    a { color: #126d64; text-underline-offset: 3px; }
-    a:focus-visible { outline: 3px solid #16877e; outline-offset: 3px; }
-    .primary { color: #fff; background: #12655d; border-radius: 6px; padding: 4px 13px; text-decoration: none; }
-    nav a:not(.primary) { padding: 4px 0; }
-    section { margin-top: 34px; }
-    code { font: .94em ui-monospace, Consolas, monospace; }
-    figure { margin: 18px 0 0; }
-    img { display: block; width: 100%; height: auto; border: 1px solid #d0ddda; border-radius: 8px; }
-    figcaption { margin-top: 7px; font-size: .9rem; color: #465e62; }
-    footer { border-top: 1px solid #cfdcda; margin-top: 32px; padding-top: 16px; }
-  </style>
+  <meta name="theme-color" content="#102822">
+  <meta name="description" content="自托管的 Python 代码修复工作台。查看真实补丁、独立回归测试和逐行评审的演示。">
+  <title>云端代码修复 Agent · 项目主页</title>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>云端代码修复 Agent</h1>
-      <p>导入 Python 项目并描述故障，交给远端 Runner 定位、修复和回归。开发者可以在浏览器查看差异、逐行评审，并下载选定版本的 Git 补丁。</p>
+  <div class="masthead" id="top">
+    <header class="shell topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        代码修复工作台
+      </a>
       <nav aria-label="项目导航">
-        <a class="primary" href="https://github.com/yeruoxiangchen/cloud_code_repair#如何使用">查看启动步骤</a>
-        <a href="#demo">操作演示</a>
-        <a href="https://github.com/yeruoxiangchen/cloud_code_repair">GitHub 源码</a>
+        <a href="#workflow">工作流</a>
+        <a href="#demo">演示</a>
+        <a href="#start">自托管</a>
+        <a class="repo" href="https://github.com/yeruoxiangchen/cloud_code_repair">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
-    <section id="demo" aria-labelledby="demo-heading">
-      <h2 id="demo-heading">从失败用例到可回放补丁</h2>
-      <ol>
-        <li>在工作台粘贴 Hot 100「无重复字符的最长子串」的 Python 题解，附上失败输入 <code>abba</code> 和预期输出 <code>2</code>。</li>
-        <li>Agent 找到滑动窗口左边界回退的问题，修改源码并提交补丁。工作台在干净副本中回放用例，6 个回归测试全部通过。</li>
-        <li>确认并下载补丁。另用字母表 <code>abc</code> 上长度 0 至 6 的 1,093 个字符串和暴力解对照，结果全部一致。</li>
-      </ol>
-      <figure>
-        <a href="preview.jpg"><img src="preview.jpg" alt="滑动窗口的代码差异与独立回放通过状态" width="1920" height="1080"></a>
-        <figcaption>算法修复工作台截图</figcaption>
-      </figure>
-    </section>
+    <main>
+      <section class="shell hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <h1 id="hero-heading">云端代码修复 <span>Agent</span></h1>
+          <p>从浏览器提交 Python 仓库与故障描述。Runner 复现问题、修改代码并独立回放测试，你可以评审每一版补丁。</p>
+          <div class="action-row">
+            <a class="button primary" href="#demo">看一次修复</a>
+            <a class="button secondary" href="#start">快速开始</a>
+          </div>
+          <ul class="stack" aria-label="技术栈">
+            <li class="python">Python</li>
+            <li class="api">aiohttp</li>
+            <li class="agent">OpenCode</li>
+            <li class="model">llama.cpp</li>
+            <li class="db">SQLite WAL</li>
+            <li class="sandbox">Bubblewrap</li>
+          </ul>
+        </div>
 
-    <section aria-labelledby="review-heading">
-      <h2 id="review-heading">逐行反馈与版本比较</h2>
-      <p>点击 Git 差异中的一行可以提交评审反馈。超时参数案例里，V1 保留显式的零值，V2 在此前提下验证负值。工作台可并排查看两版的补丁和回归结果。</p>
-      <figure>
-        <a href="version-review.png"><img src="version-review.png" alt="网页中并排查看 V1 和 V2 的补丁与回归结果" width="1360" height="850" loading="lazy"></a>
-        <figcaption>逐行修订后的版本对比截图</figcaption>
-      </figure>
-    </section>
+        <figure class="hero-preview">
+          <div class="preview-label">
+            <span>工作台 · 版本评审</span>
+            <span class="passed">回归通过</span>
+          </div>
+          <a href="media/workbench-review.png" aria-label="打开补丁评审截图原图">
+            <img src="media/workbench-review.png" alt="工作台并排显示 V1 与 V2 的 Git 差异及回归结果" width="1744" height="1142" fetchpriority="high">
+          </a>
+          <figcaption>V1 保留零值，V2 增加负值校验并回放前版的测试。</figcaption>
+        </figure>
+      </section>
 
-    <footer>
-      <a href="https://github.com/yeruoxiangchen/cloud_code_repair#功能">功能说明</a>
-      <span aria-hidden="true"> · </span>
-      <a href="https://github.com/yeruoxiangchen/cloud_code_repair#如何使用">本地部署</a>
-    </footer>
-  </main>
+      <div class="body-content">
+        <section class="shell workflow" id="workflow" aria-labelledby="workflow-heading">
+          <h2 id="workflow-heading">从提交到补丁交付</h2>
+          <ol class="stages">
+            <li><h3>导入源码</h3><p>选择 GitHub 仓库版本、ZIP 或粘贴代码，附上实际输出与预期行为。</p></li>
+            <li><h3>定位与修复</h3><p>Runner 领取任务，Agent 根据失败栈和源码关系定位实现，在独立工作区编辑。</p></li>
+            <li><h3>独立验收</h3><p>在禁网沙箱复现故障，并在干净副本中回放补丁和原有测试。</p></li>
+            <li><h3>逐行评审</h3><p>在网页上查看实时进度和差异，从选定版本继续修订或下载补丁。</p></li>
+          </ol>
+        </section>
+
+        <section class="shell demo" id="demo" aria-labelledby="demo-heading">
+          <div class="demo-copy">
+            <h2 id="demo-heading">一个错误输入，一行修复</h2>
+            <p>Hot 100「无重复字符的最长子串」案例中，旧题解把 <code>abba</code> 算成 <code>3</code>。Agent 找到滑动窗口左边界回退的问题，将结果修为 <code>2</code>。</p>
+            <dl class="evidence">
+              <div><dt>6 项</dt><dd>回归测试通过</dd></div>
+              <div><dt>1,093 个</dt><dd>短字符串与暴力解逐一对照</dd></div>
+            </dl>
+            <a class="text-link" href="https://github.com/yeruoxiangchen/cloud_code_repair#实际演示">查看两个演示案例 <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="demo-preview">
+            <a href="preview.jpg" aria-label="打开算法修复截图原图">
+              <img src="preview.jpg" alt="算法修复的 Git 差异，左边界用 max 保持只向前移动" width="1920" height="1080" loading="lazy">
+            </a>
+            <figcaption>真实回放中的补丁与验收状态</figcaption>
+          </figure>
+        </section>
+
+        <section class="shell" id="start" aria-labelledby="start-heading">
+          <div class="start-panel">
+            <div>
+              <h2 id="start-heading">在自己的服务器上运行</h2>
+              <p>配置 OpenCode、llama.cpp 和模型权重，安装 Python 测试依赖后启动工作台。默认在 <code>127.0.0.1:29670</code> 打开。</p>
+              <a class="button primary" href="https://github.com/yeruoxiangchen/cloud_code_repair#如何使用">部署与启动步骤</a>
+            </div>
+            <pre><code>git clone https://github.com/yeruoxiangchen/cloud_code_repair.git
+cd cloud_code_repair
+# 配置模型路径并安装依赖后
+bash run_platform.sh 0 29670 1</code></pre>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="shell footer">
+    <span>云端代码修复 Agent</span>
+    <div>
+      <a href="https://github.com/yeruoxiangchen/cloud_code_repair#架构与验证">架构与验证</a>
+      <a href="https://github.com/yeruoxiangchen/cloud_code_repair">GitHub 源码</a>
+    </div>
+  </footer>
 </body>
 </html>
