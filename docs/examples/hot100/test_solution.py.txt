@@ -1,0 +1,25 @@
+import unittest
+from solution import Solution
+
+
+class WindowTests(unittest.TestCase):
+    def length(self, text):
+        return Solution().lengthOfLongestSubstring(text)
+
+    def test_abba(self):
+        self.assertEqual(self.length("abba"), 2)
+
+    def test_tmmzuxt(self):
+        self.assertEqual(self.length("tmmzuxt"), 5)
+
+    def test_empty(self):
+        self.assertEqual(self.length(""), 0)
+
+    def test_abcabcbb(self):
+        self.assertEqual(self.length("abcabcbb"), 3)
+
+    def test_identical(self):
+        self.assertEqual(self.length("bbbbb"), 1)
+
+    def test_pwwkew(self):
+        self.assertEqual(self.length("pwwkew"), 3)

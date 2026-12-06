@@ -1,6 +1,6 @@
 <h1 align="center">云端代码修复 Agent</h1>
 
-<p align="center">导入 Python 仓库，复现故障，交付可评审、可独立回放的 Git 补丁。</p>
+<p align="center">提交 Python 代码和故障描述，获得可下载的 Git 补丁与回归测试结果。</p>
 
 <p align="center">
   <a href="https://yeruoxiangchen.github.io/cloud_code_repair/"><strong>网页首页</strong></a>
@@ -18,18 +18,44 @@
   <img src="docs/media/badge-bubblewrap.png" alt="Bubblewrap Sandbox" height="23">
 </p>
 
-<p align="center">
-  <a href="https://yeruoxiangchen.github.io/cloud_code_repair/#demo">
-    <img src="docs/media/workbench-review.png" alt="实际工作台中并排比较两个补丁版本和回归测试结果" width="840">
-  </a>
-  <br><sub>工作台中的版本评审界面。两版补丁及各自的回归结果可并排查看。</sub>
-</p>
-
 ## 实际演示
 
-**修复一个失败用例。** Hot 100「无重复字符的最长子串」的错误实现遇到 `abba` 时返回 `3`，预期为 `2`。Agent 修正了滑动窗口左边界回退。工作台回放的 6 项测试全部通过，下载的补丁另外用 1,093 个短字符串和暴力解逐一对照，结果全部一致。 [查看图文演示](https://yeruoxiangchen.github.io/cloud_code_repair/#demo)
+**Hot 100 · 无重复字符的最长子串**
 
-**评审后继续修订。** 超时参数案例里，V1 让显式零值保持为 `0`。用户点选补丁行追加要求后，V2 加入负值校验，并回放父版的冻结用例，保留先前验证过的行为。 [查看版本对比](docs/media/workbench-review.png)
+### 输入题目、代码和测试
+
+在工作台新建任务，选择「粘贴代码」。将原题解填入「Python 代码」，将下面这段话填入「问题描述」，再添加原有测试并提交。
+
+> 求无重复字符的最长子串长度。输入 `abba` 应返回 `2`，当前代码却返回 `3`。请修复算法，保留 `O(n)` 时间复杂度，并运行原有测试。
+
+[查看提交的原始代码](docs/examples/hot100/solution.py.txt) · [查看提交的 6 个测试用例](docs/examples/hot100/test_solution.py.txt)
+
+### 输出补丁和回归结果
+
+Runner 先运行测试复现故障。Agent 找到滑动窗口左边界回退的问题，改动 `solution.py` 中的一行。随后 Runner 在干净的禁网副本中应用补丁，回放同一组测试。
+
+```diff
+- left = last_seen[char] + 1
++ left = max(left, last_seen[char] + 1)
+```
+
+| 检查项 | 修复前 | 修复后 |
+| --- | --- | --- |
+| `abba` 的返回值 | `3` | **`2`** |
+| 原有测试通过数 | 4 / 6 | **6 / 6** |
+
+任务页可查看代码差异和测试日志，并下载可用 `git apply` 应用的补丁。示例补丁另外与暴力解逐一对照了 1,093 个短字符串，结果全部一致。
+
+[查看实际补丁](docs/examples/hot100/repair.patch) · [打开图文演示](https://yeruoxiangchen.github.io/cloud_code_repair/#demo)
+
+<details>
+<summary>查看工作台截图与版本评审</summary>
+
+[查看本次修复的工作台截图](docs/preview.jpg)
+
+在超时参数修订案例中，V1 保留显式零值，用户点选差异行追加要求后，V2 增加负值校验并回放父版的冻结用例。 [查看版本对比截图](docs/media/workbench-review.png)
+
+</details>
 
 ## 功能
 
@@ -73,7 +99,7 @@ ssh -N -L 29670:127.0.0.1:29670 用户名@服务器
 
 ### 提交第一次修复
 
-1. 登录并新建任务，选择内置的重复回执示例，或导入自己的 Python 项目，填写实际结果和预期行为。
+1. 登录并新建任务，按[上面的演示](#实际演示)粘贴原始代码和测试，或导入自己的 Python 项目并描述故障。
 2. 在任务详情对照修复前后的测试和补丁。需要继续改动时，可点选差异行提交反馈。
 3. 采用目标版本并下载 `.patch`。在与提交快照相同的 Git 版本运行 `git apply --check 文件名.patch`，再应用补丁。
 

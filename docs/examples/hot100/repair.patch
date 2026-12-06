@@ -1,0 +1,13 @@
+diff --git a/solution.py b/solution.py
+index f6f2ad8..3471a80 100644
+--- a/solution.py
++++ b/solution.py
+@@ -4,7 +4,7 @@ class Solution:
+         left = best = 0
+         for right, char in enumerate(s):
+             if char in last_seen:
+-                left = last_seen[char] + 1
++                left = max(left, last_seen[char] + 1)
+             last_seen[char] = right
+             best = max(best, right - left + 1)
+         return best

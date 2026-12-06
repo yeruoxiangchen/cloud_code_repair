@@ -132,35 +132,56 @@ nav .repo { border: 1px solid #71968a70; border-radius: 8px; padding: 5px 10px; 
 
 .hero-preview {
   min-width: 0;
-  padding: 10px;
+  padding: clamp(18px, 2.5vw, 30px);
   border: 1px solid #a9d1b845;
   border-radius: 15px;
-  background: #eff5f1;
+  background: #f8fbf9;
   color: var(--ink);
   box-shadow: 0 24px 70px #06150d66;
 }
 
-.preview-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.hero-preview h2 { font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -0.02em; }
+
+.case-flow {
+  display: grid;
+  gap: 11px;
+  margin: 18px 0;
+}
+
+.case-flow > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   gap: 10px;
-  padding: 4px 6px 12px;
-  font-size: 0.82rem;
-  font-weight: 660;
 }
 
-.passed {
-  color: #246b50;
-  background: #dcece2;
-  padding: 3px 8px;
-  border-radius: 5px;
-  white-space: nowrap;
-  font-size: 0.72rem;
+.case-flow dt { font-weight: 710; color: var(--green); }
+.case-flow dd { margin: 0; color: var(--muted); }
+.case-flow dd strong { color: var(--ink); }
+.case-flow code, .demo-copy code { color: #144e40; background: #ebf3ee; padding: 2px 4px; border-radius: 3px; }
+
+.case-patch {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: clamp(0.73rem, 1.2vw, 0.91rem);
 }
 
-.hero-preview img { width: 100%; border: 1px solid #d4e0d8; border-radius: 8px; }
-.hero-preview figcaption { padding: 10px 6px 2px; color: var(--muted); font-size: 0.81rem; }
+.case-patch span { display: block; padding: 7px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.case-patch .removed { color: #7d333a; background: #faeded; }
+.case-patch .added { color: #17604a; background: #e6f4ea; }
+
+.case-footer, .demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.case-footer .passed { color: #246b50; font-size: 0.84rem; }
+.case-footer a { color: var(--muted); font-size: 0.84rem; }
+
 .body-content { background: var(--paper); color: var(--ink); padding-block: 52px 62px; }
 section[id] { scroll-margin-top: 20px; }
 section[id] + section[id] { margin-top: 60px; }
@@ -184,8 +205,16 @@ h3 { font-size: 1.04rem; line-height: 1.5; }
 .stages p, .demo-copy p, .start-panel p { margin-top: 9px; color: var(--muted); }
 .stages p { font-size: 0.91rem; }
 
-.demo { display: grid; grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); gap: 32px; align-items: center; }
-.demo-copy code { color: #144e40; background: #ebf3ee; padding: 2px 4px; border-radius: 3px; }
+.demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+.demo-copy { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.demo-copy blockquote {
+  margin: 14px 0 0;
+  padding: 10px 13px;
+  border-left: 3px solid #61a48f;
+  background: #f0f6f2;
+  color: #244d40;
+  font-size: 0.92rem;
+}
 .evidence {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -197,8 +226,6 @@ h3 { font-size: 1.04rem; line-height: 1.5; }
 .evidence dt { font-size: clamp(1.35rem, 2.7vw, 1.95rem); font-weight: 740; line-height: 1.25; color: var(--green); }
 .evidence dd { margin: 4px 0 0; font-size: 0.78rem; line-height: 1.55; color: var(--muted); }
 .text-link { color: var(--green); font-weight: 680; font-size: 0.91rem; }
-.demo-preview img { width: 100%; border: 1px solid var(--line); border-radius: 9px; }
-.demo-preview figcaption { margin-top: 7px; font-size: 0.82rem; color: var(--muted); }
 
 .start-panel {
   display: grid;
@@ -238,7 +265,7 @@ h3 { font-size: 1.04rem; line-height: 1.5; }
 .footer a { margin-left: 12px; color: var(--green); }
 
 @media (max-width: 850px) {
-  .hero, .demo, .start-panel { grid-template-columns: 1fr; }
+  .hero, .demo-grid, .start-panel { grid-template-columns: 1fr; }
   .hero h1 span { display: inline; }
   .hero { padding-block: 44px; }
   .hero-preview { max-width: 720px; }
@@ -258,7 +285,8 @@ h3 { font-size: 1.04rem; line-height: 1.5; }
   .hero-copy > p { margin-top: 13px; }
   .action-row { margin-top: 20px; }
   .stack { margin-top: 17px; }
-  .preview-label, .hero-preview figcaption { font-size: 0.75rem; }
+  .case-flow { font-size: 0.9rem; }
+  .demo-copy { padding: 16px; }
   .body-content { padding-block: 32px 40px; }
   section[id] + section[id] { margin-top: 41px; }
   .start-panel { padding: 17px; gap: 16px; }

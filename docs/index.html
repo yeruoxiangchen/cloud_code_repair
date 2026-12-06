@@ -27,7 +27,7 @@
       <section class="shell hero" aria-labelledby="hero-heading">
         <div class="hero-copy">
           <h1 id="hero-heading">云端代码修复 <span>Agent</span></h1>
-          <p>从浏览器提交 Python 仓库与故障描述。Runner 复现问题、修改代码并独立回放测试，你可以评审每一版补丁。</p>
+          <p>从浏览器提交 Python 代码和故障描述。Agent 修复代码，Runner 独立回放测试，交付可下载的 Git 补丁。</p>
           <div class="action-row">
             <a class="button primary" href="#demo">看一次修复</a>
             <a class="button secondary" href="#start">快速开始</a>
@@ -42,16 +42,25 @@
           </ul>
         </div>
 
-        <figure class="hero-preview">
-          <div class="preview-label">
-            <span>工作台 · 版本评审</span>
-            <span class="passed">回归通过</span>
+        <article class="hero-preview" aria-labelledby="case-heading">
+          <h2 id="case-heading">无重复字符的最长子串</h2>
+          <dl class="case-flow">
+            <div>
+              <dt>输入</dt>
+              <dd>提交 <code>solution.py</code> 和测试。<code>abba</code> 应返回 <code>2</code>，实际返回 <code>3</code>。</dd>
+            </div>
+            <div>
+              <dt>输出</dt>
+              <dd>修复滑动窗口左边界，<code>abba</code> 返回 <strong>2</strong>。</dd>
+            </div>
+          </dl>
+          <pre class="case-patch" aria-label="修复的代码差异"><code><span class="removed">- left = last_seen[char] + 1</span>
+<span class="added">+ left = max(left, last_seen[char] + 1)</span></code></pre>
+          <div class="case-footer">
+            <strong class="passed">原有测试 6/6 通过</strong>
+            <a href="examples/hot100/repair.patch" download="hot100-repair.patch">下载示例补丁</a>
           </div>
-          <a href="media/workbench-review.png" aria-label="打开补丁评审截图原图">
-            <img src="media/workbench-review.png" alt="工作台并排显示 V1 与 V2 的 Git 差异及回归结果" width="1744" height="1142" fetchpriority="high">
-          </a>
-          <figcaption>V1 保留零值，V2 增加负值校验并回放前版的测试。</figcaption>
-        </figure>
+        </article>
       </section>
 
       <div class="body-content">
@@ -66,21 +75,30 @@
         </section>
 
         <section class="shell demo" id="demo" aria-labelledby="demo-heading">
-          <div class="demo-copy">
-            <h2 id="demo-heading">一个错误输入，一行修复</h2>
-            <p>Hot 100「无重复字符的最长子串」案例中，旧题解把 <code>abba</code> 算成 <code>3</code>。Agent 找到滑动窗口左边界回退的问题，将结果修为 <code>2</code>。</p>
-            <dl class="evidence">
-              <div><dt>6 项</dt><dd>回归测试通过</dd></div>
-              <div><dt>1,093 个</dt><dd>短字符串与暴力解逐一对照</dd></div>
-            </dl>
-            <a class="text-link" href="https://github.com/yeruoxiangchen/cloud_code_repair#实际演示">查看两个演示案例 <span aria-hidden="true">↗</span></a>
+          <h2 id="demo-heading">怎样提交，怎样拿到结果</h2>
+          <div class="demo-grid">
+            <div class="demo-copy">
+              <h3>提交原题解和失败样例</h3>
+              <p>在工作台选择「新建修复任务 → 粘贴代码」，填写文件名 <code>solution.py</code>，粘贴原题解和测试。</p>
+              <blockquote>求无重复字符的最长子串长度。输入 <code>abba</code> 应返回 <code>2</code>，当前却返回 <code>3</code>。请修复算法，保留 <code>O(n)</code>，并运行原有测试。</blockquote>
+              <div class="demo-links">
+                <a class="text-link" href="examples/hot100/solution.py.txt">原始代码</a>
+                <a class="text-link" href="examples/hot100/test_solution.py.txt">测试用例</a>
+              </div>
+            </div>
+            <div class="demo-copy">
+              <h3>查看补丁和测试报告</h3>
+              <p>Runner 用原有测试复现故障。Agent 修改代码后，Runner 在干净副本中回放补丁和测试。任务页可查看差异、测试日志，并下载 <code>.patch</code>。</p>
+              <dl class="evidence">
+                <div><dt>4/6</dt><dd>修复前通过</dd></div>
+                <div><dt>6/6</dt><dd>修复后通过</dd></div>
+              </dl>
+              <div class="demo-links">
+                <a class="text-link" href="preview.jpg">工作台结果截图</a>
+                <a class="text-link" href="https://github.com/yeruoxiangchen/cloud_code_repair#实际演示">GitHub 演示 <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
           </div>
-          <figure class="demo-preview">
-            <a href="preview.jpg" aria-label="打开算法修复截图原图">
-              <img src="preview.jpg" alt="算法修复的 Git 差异，左边界用 max 保持只向前移动" width="1920" height="1080" loading="lazy">
-            </a>
-            <figcaption>真实回放中的补丁与验收状态</figcaption>
-          </figure>
         </section>
 
         <section class="shell" id="start" aria-labelledby="start-heading">
