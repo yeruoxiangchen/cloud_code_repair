@@ -1,0 +1,7 @@
+# Host-side benchmark adapter; repository interpreters/dependencies are in images.
+docker==7.2.0
+aiohttp==3.14.5
+pyarrow==25.0.1
+unidiff==1.0.1
+coverage==7.10.7
+mutmut==2.5.1

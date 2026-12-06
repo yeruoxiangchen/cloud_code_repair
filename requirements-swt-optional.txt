@@ -1,0 +1,2 @@
+# Download as a CPython 3.9 manylinux2014_x86_64 wheel; never install into host Python.
+numpy==1.23.5 --hash=sha256:33161613d2269025873025b33e879825ec7b1d831317e68f4f2f0f84ed14c719

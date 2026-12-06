@@ -1,0 +1,94 @@
+{
+  "primary_end_to_end_benchmarks": [
+    {
+      "name": "SWE-bench Verified",
+      "tasks": 500,
+      "metric": "resolved_rate",
+      "published_reference": {
+        "score": 0.642,
+        "model": "RedHatAI/Qwen3.6-27B-FP8",
+        "harness": "OpenCode",
+        "environment": "harbor/swe-bench-verified",
+        "source": "https://huggingface.co/spaces/red-hat-emerging-technologies/coding-agent-leaderboard/blob/main/results/swe-bench-verified-qwen3-6-27b-fp8-opencode.json",
+        "scope": "published base model and OpenCode configuration"
+      }
+    },
+    {
+      "name": "SWE-bench Pro",
+      "subset": "Ansible",
+      "tasks": 96,
+      "metric": "resolved_rate",
+      "published_reference": {
+        "score": 0.573,
+        "model": "RedHatAI/Qwen3.6-27B-FP8",
+        "harness": "OpenCode",
+        "environment": "harbor/swe-bench-pro-ansible",
+        "source": "https://huggingface.co/spaces/red-hat-emerging-technologies/coding-agent-leaderboard/blob/main/results/swe-bench-pro--ansible-qwen3-6-27b-fp8-opencode.json",
+        "scope": "published base model and OpenCode configuration"
+      }
+    }
+  ],
+  "self_testing_module_development": {
+    "purpose": "validate the coverage/mutation feedback mechanism",
+    "sources": [
+      "explicit self-designed contracts",
+      "HumanEvalPack Python repair subset"
+    ],
+    "metrics": [
+      "reproduction validity",
+      "reference agreement",
+      "scoped branch coverage",
+      "sampled mutation detection",
+      "independent test pass",
+      "latency",
+      "model calls"
+    ],
+    "model": "local Qwen3.6-27B Q4_K_M",
+    "end_to_end_benchmark_score": false
+  },
+  "repository_self_testing_pilot": {
+    "benchmark": "SWT-Bench Lite",
+    "dataset": "nmuendler/SWT-Bench_Lite_bm25_27k_zsb",
+    "tasks": 20,
+    "repositories": 5,
+    "mode": "reproduction_script",
+    "arms": [
+      "minimal",
+      "coverage_mutation_feedback"
+    ],
+    "shared_initial_test_and_non_oracle_candidate": true,
+    "gold_patch_and_tests_model_input": false,
+    "primary_metric": "generated tests fail on original and pass on official fixed source",
+    "sampling_seed": 42,
+    "model_call_budget": 12,
+    "model_and_feedback_seconds": 480,
+    "context_tokens": 32768,
+    "repository_framework": "native SymPy/Django runners; repository-version pytest",
+    "runtime_metadata": "preserve image-generated version/egg metadata alongside tracked source",
+    "snapshot_transfer": "Git object protocol, automatic snapshot maintenance disabled",
+    "test_protection": "existing test roots read-only during Agent repair",
+    "agent_verifier_environment": "shared unittest entry point and repository interpreter",
+    "image_source": "official swebench per-instance Docker images",
+    "runtime": "project-local rootless Docker with offline read-only verification",
+    "storage": "/data/zjr/cloud_code_repair/benchmarks/swt",
+    "outputs": "/data/zjr/cloud_code_repair/checks/swt_20261124",
+    "runner": "run_swt.sh",
+    "full_benchmark_score": false,
+    "dependency_profiles": "SHA256-pinned NumPy 1.23.5 wheel layered offline for SymPy 1.5; one shared image for Agent and verifier",
+    "django_generated_tests": "native repository application settings and DiscoverRunner database lifecycle; application list derived only from generated test imports",
+    "project_api_errors": "unknown keyword errors attributed through static resolution of the actual project callable at the test call site",
+    "mutation_module_bytes": 262144,
+    "mutation_materialization_limit": 16,
+    "mutation_measurement": "same source and same frozen bank; timeout/invalid/not_run reported separately",
+    "supplement_admission": "isolated and combined execution agree; review new failures and measured gains against pre-repair evidence, with traceable quotes and assertion lines; review consumes the shared call budget",
+    "candidate_acceptance": "explicit frozen unittest contract; native framework available for repository checks",
+    "agent_tools": "standard command tool in offline container with existing tests and frozen checks read-only",
+    "mutation_execution_budget": {
+      "basis": "parent-measured baseline duration",
+      "cpu_seconds": "clamp(ceil(2 * baseline), 2, 30)",
+      "wall_seconds": "clamp(ceil(2 * baseline + 1), 3, 40)",
+      "bank_seconds": "clamp(number_of_mutants * wall_seconds, 45, 180)",
+      "incomplete_measurement": "timeout, invalid or not_run prevents adequate status"
+    }
+  }
+}

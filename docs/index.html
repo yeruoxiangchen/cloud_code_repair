@@ -4,36 +4,73 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f8f8">
-  <meta name="description" content="观看云端代码修复 Agent 实际修复 LeetCode Hot 100 滑动窗口错误的录屏，包括改动、回归测试与补丁下载。">
-  <title>代码修复 Agent · 从失败用例到补丁</title>
+  <meta name="description" content="云端代码修复 Agent 的项目主页，演示提交 Python 修复、独立回归与多版补丁评审。">
+  <title>云端代码修复 Agent</title>
   <style>
-    :root { color-scheme: light; font: 16px/1.65 Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #172f36; background: #f6f8f8; }
+    :root {
+      color-scheme: light;
+      font: 16px/1.7 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #172f36;
+      background: #f6f8f8;
+    }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { max-width: 1080px; margin: 0 auto; padding: clamp(24px, 4.8vw, 64px) clamp(15px, 3.5vw, 48px) 48px; }
-    h1 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 40px); line-height: 1.28; letter-spacing: -.04em; }
-    p { margin: 0; }
-    .lead { color: #465e62; margin-bottom: 20px; }
-    video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #122a33; border: 1px solid #b9caca; border-radius: 10px; }
-    footer { margin-top: 20px; border-top: 1px solid #d3dede; padding-top: 14px; }
-    footer a { display: inline-block; margin: 8px 20px 0 0; color: #126d64; text-underline-offset: 3px; }
+    main { max-width: 1040px; margin: auto; padding: clamp(24px, 4.8vw, 64px) clamp(16px, 3.5vw, 48px); }
+    header { border-bottom: 1px solid #cfdcda; padding-bottom: 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(27px, 5vw, 42px); line-height: 1.3; }
+    h2 { margin-top: 0; font-size: 1.48rem; }
+    header p { color: #465e62; max-width: 65ch; }
+    nav { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+    a { color: #126d64; text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #16877e; outline-offset: 3px; }
+    .primary { color: #fff; background: #12655d; border-radius: 6px; padding: 4px 13px; text-decoration: none; }
+    nav a:not(.primary) { padding: 4px 0; }
+    section { margin-top: 34px; }
     code { font: .94em ui-monospace, Consolas, monospace; }
-    a:focus-visible, video:focus-visible { outline: 3px solid #16877e; outline-offset: 3px; }
+    figure { margin: 18px 0 0; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #d0ddda; border-radius: 8px; }
+    figcaption { margin-top: 7px; font-size: .9rem; color: #465e62; }
+    footer { border-top: 1px solid #cfdcda; margin-top: 32px; padding-top: 16px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>代码修复 Agent · 从失败用例到补丁</h1>
-    <p class="lead">LeetCode Hot 100 第 3 题「无重复字符的最长子串」 · 真实工作台录屏，含中文字幕</p>
-    <video controls playsinline preload="metadata" poster="preview.jpg" aria-label="代码修复 Agent 修复滑动窗口算法的真实操作录像">
-      <source src="hot100-repair.mp4" type="video/mp4">
-      <a href="hot100-repair.mp4">打开 MP4 视频</a>
-    </video>
+    <header>
+      <h1>云端代码修复 Agent</h1>
+      <p>导入 Python 项目并描述故障，交给远端 Runner 定位、修复和回归。开发者可以在浏览器查看差异、逐行评审，并下载选定版本的 Git 补丁。</p>
+      <nav aria-label="项目导航">
+        <a class="primary" href="https://github.com/yeruoxiangchen/cloud_code_repair#如何使用">查看启动步骤</a>
+        <a href="#demo">操作演示</a>
+        <a href="https://github.com/yeruoxiangchen/cloud_code_repair">GitHub 源码</a>
+      </nav>
+    </header>
+
+    <section id="demo" aria-labelledby="demo-heading">
+      <h2 id="demo-heading">从失败用例到可回放补丁</h2>
+      <ol>
+        <li>在工作台粘贴 Hot 100「无重复字符的最长子串」的 Python 题解，附上失败输入 <code>abba</code> 和预期输出 <code>2</code>。</li>
+        <li>Agent 找到滑动窗口左边界回退的问题，修改源码并提交补丁。工作台在干净副本中回放用例，6 个回归测试全部通过。</li>
+        <li>确认并下载补丁。另用字母表 <code>abc</code> 上长度 0 至 6 的 1,093 个字符串和暴力解对照，结果全部一致。</li>
+      </ol>
+      <figure>
+        <a href="preview.jpg"><img src="preview.jpg" alt="滑动窗口的代码差异与独立回放通过状态" width="1920" height="1080"></a>
+        <figcaption>算法修复工作台截图</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="review-heading">
+      <h2 id="review-heading">逐行反馈与版本比较</h2>
+      <p>点击 Git 差异中的一行可以提交评审反馈。超时参数案例里，V1 保留显式的零值，V2 在此前提下验证负值。工作台可并排查看两版的补丁和回归结果。</p>
+      <figure>
+        <a href="version-review.png"><img src="version-review.png" alt="网页中并排查看 V1 和 V2 的补丁与回归结果" width="1360" height="850" loading="lazy"></a>
+        <figcaption>逐行修订后的版本对比截图</figcaption>
+      </figure>
+    </section>
+
     <footer>
-      <p>原题解把 <code>abba</code> 错算成 3。补丁让滑动窗口的左边界只向前移动，6 个回归测试全部通过。下载的补丁另用 1,093 个短字符串与暴力解逐一核对，结果全部一致。</p>
-      <a href="hot100-repair.mp4" download>下载 MP4</a>
-      <a href="https://github.com/yeruoxiangchen/cloud_code_repair">GitHub 仓库</a>
-      <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/description/">LeetCode 原题</a>
+      <a href="https://github.com/yeruoxiangchen/cloud_code_repair#功能">功能说明</a>
+      <span aria-hidden="true"> · </span>
+      <a href="https://github.com/yeruoxiangchen/cloud_code_repair#如何使用">本地部署</a>
     </footer>
   </main>
 </body>

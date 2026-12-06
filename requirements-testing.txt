@@ -1,0 +1,4 @@
+# Pinned to the system Python 3.10 sandbox and the mutation operator API below.
+coverage==7.10.7
+mutmut==2.5.1
+pytest==8.4.2

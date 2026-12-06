@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>代码修复工作台</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main id="login-view">
+      <form id="login" class="login-card">
+        <div class="product">
+          <span class="mark" aria-hidden="true">&lt;/&gt;</span>代码修复工作台
+        </div>
+        <h1>登录工作台</h1>
+        <label for="username">账号</label
+        ><input id="username" autocomplete="username" required autofocus /><label for="password"
+          >密码</label
+        ><input id="password" type="password" autocomplete="current-password" required />
+        <p id="login-error" role="alert"></p>
+        <button class="primary">登录</button>
+      </form>
+    </main>
+    <div id="desk" hidden>
+      <aside>
+        <div class="product">
+          <span class="mark" aria-hidden="true">&lt;/&gt;</span>代码修复工作台
+        </div>
+        <nav>
+          <button id="nav-tasks" aria-current="page">修复任务</button
+          ><button id="nav-projects">项目源码</button>
+        </nav>
+        <footer><span id="identity"></span><button id="logout">退出</button></footer>
+      </aside>
+      <main id="main">
+        <p id="notice" role="alert"></p>
+        <section id="tasks-view">
+          <header>
+            <div>
+              <h1>修复任务</h1>
+              <p id="capacity"></p>
+            </div>
+            <button id="open-new" class="primary">新建任务</button>
+          </header>
+          <div class="task-layout">
+            <section class="card">
+              <h2>我的任务</h2>
+              <div id="tasks"></div>
+            </section>
+            <section class="card" id="detail">
+              <p class="empty">选择一个任务查看进度和补丁</p>
+            </section>
+          </div>
+        </section>
+        <section id="projects-view" hidden>
+          <header>
+            <h1>项目源码</h1>
+            <button id="open-import" class="primary">导入项目</button>
+          </header>
+          <div class="task-layout">
+            <section class="card">
+              <h2>我的项目</h2>
+              <div id="projects"></div>
+            </section>
+            <section class="card">
+              <h2 id="source-title">源码预览</h2>
+              <label for="file">文件</label
+              ><select id="file"></select>
+              <pre id="source"></pre>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="new-dialog">
+      <form id="new-task">
+        <header>
+          <h2>新建修复任务</h2>
+          <button type="button" class="close" aria-label="关闭">×</button>
+        </header>
+        <fieldset class="source-choice">
+          <legend>代码来源</legend>
+          <label><input type="radio" name="task-source" id="project-mode" checked />已有项目</label>
+          <label><input type="radio" name="task-source" id="paste-mode" />粘贴代码</label>
+        </fieldset>
+        <div id="task-project-fields">
+          <label for="project">项目</label>
+          <select id="project" required></select>
+        </div>
+        <fieldset id="paste-fields" hidden disabled>
+          <label for="paste-filename">文件名</label>
+          <input id="paste-filename" value="app.py" required spellcheck="false" autocomplete="off" />
+          <label for="paste-code">Python 代码</label>
+          <textarea id="paste-code" class="code-input" rows="8" wrap="off" spellcheck="false"
+            required placeholder="在这里粘贴要修复的代码"></textarea>
+          <details id="paste-test-panel">
+            <summary>添加测试（可选）</summary>
+            <label for="paste-tests">pytest / unittest 测试代码 · <span id="paste-test-name">test_app.py</span></label>
+            <textarea id="paste-tests" class="code-input" rows="5" wrap="off" spellcheck="false"
+              placeholder="粘贴能复现问题的测试函数或 TestCase"></textarea>
+          </details>
+        </fieldset>
+        <label for="issue">问题描述或公开 GitHub Issue 链接</label
+        ><textarea
+          id="issue"
+          rows="5"
+          maxlength="5000"
+          required
+          placeholder="描述实际行为、期望结果和已有测试"
+        ></textarea>
+        <label class="self-test-option"><input type="checkbox" id="self-test" checked />自动生成并验证故障复现测试</label>
+        <p class="form-error" role="alert"></p>
+        <button class="primary">提交任务</button>
+      </form>
+    </dialog>
+    <dialog id="import-dialog">
+      <form id="import">
+        <header>
+          <h2>导入项目</h2>
+          <button type="button" class="close" aria-label="关闭">×</button>
+        </header>
+        <label for="import-type">来源</label
+        ><select id="import-type">
+          <option value="zip">源码 ZIP</option>
+          <option value="github">公开 GitHub 仓库</option>
+        </select>
+        <div id="zip-fields">
+          <label for="zip">Python 仓库（ZIP，最多 6 MiB）</label
+          ><input id="zip" type="file" accept=".zip" />
+        </div>
+        <div id="github-fields" hidden>
+          <label for="repo-url">仓库网址</label
+          ><input id="repo-url" type="url" placeholder="https://github.com/组织/仓库" /><label
+            for="ref"
+            >分支、标签或提交（可选）</label
+          ><input id="ref" />
+        </div>
+        <p class="form-error" role="alert"></p>
+        <button class="primary">导入</button>
+      </form>
+    </dialog>
+  </body>
+</html>
